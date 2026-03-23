@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chelvia Sri Falupi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        matcha: {
+                            50: '#f2f5eb',   
+                            100: '#e5ebd9',  
+                            200: '#cdddba',  
+                            300: '#adc691',  
+                            400: '#8eac6d',  
+                            500: '#718f4d',  
+                            600: '#58703c',  
+                            700: '#3f512b',  
+                            800: '#27321b',  
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        body { scroll-behavior: smooth; background-color: #f2f5eb; }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link.active {
+            color: #58703c;
+            font-weight: 800;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-matcha-800 font-sans selection:bg-matcha-200">
+
+    <!-- NAVIGASI -->
+    <nav class="fixed w-full z-50 glass border-b border-matcha-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="javascript:void(0)" onclick="showPage('home')" class="text-2xl font-bold text-matcha-700 serif-font italic tracking-tighter">Chelvia.</a>
+            <div class="hidden lg:flex space-x-8 font-semibold text-sm text-matcha-600">
+                <a href="javascript:void(0)" id="nav-home" onclick="showPage('home')" class="nav-link active hover:text-matcha-500 transition">Beranda</a>
+                <a href="javascript:void(0)" id="nav-about" onclick="showPage('about')" class="nav-link hover:text-matcha-500 transition">Tentang</a>
+                <a href="javascript:void(0)" id="nav-org" onclick="showPage('org')" class="nav-link hover:text-matcha-500 transition">Organisasi</a>
+                <a href="javascript:void(0)" id="nav-achieve" onclick="showPage('achieve')" class="nav-link hover:text-matcha-500 transition">Penghargaan</a>
+                <a href="javascript:void(0)" id="nav-contact" onclick="showPage('contact')" class="nav-link hover:text-matcha-500 transition">Kontak</a>
+            </div>
+            <button onclick="showPage('contact')" class="bg-matcha-600 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-matcha-200 hover:bg-matcha-700 transition">Hubungi</button>
+        </div>
+    </nav>
+
+    <!-- 1. HALAMAN BERANDA -->
+    <main id="page-home" class="page active pt-40 pb-20 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+            <div class="lg:w-1/2">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-12 h-[2px] bg-matcha-400"></span>
+                    <span class="text-matcha-500 font-bold uppercase tracking-[0.3em] text-xs">Chelvia Sri Falupi</span>
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-bold text-matcha-800 leading-[0.9] mb-8 serif-font">
+                    Innovate <br> <span class="italic text-matcha-400">& Create.</span>
+                </h1>
+                <p class="text-matcha-600 text-lg mb-10 max-w-md leading-relaxed">
+                     Saya Chelvia, mahasiswi IT yang berdedikasi untuk menciptakan solusi digital yang inovatif dan efisien. Mari jelajahi bagaimana saya mengubah ide menjadi sistem yang berdampak.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="showPage('about')" class="bg-matcha-800 text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 hover:gap-5 transition-all">
+                        Kenali Saya <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-matcha-200 rounded-full blur-3xl opacity-50 -z-10"></div>
+                <div class="relative group">
+                    <div class="absolute -inset-4 border-2 border-matcha-300 rounded-[3rem] group-hover:rotate-6 transition-transform duration-500"></div>
+                   <img src="via.jpeg" alt="Foto Profil"> 
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. HALAMAN TENTANG -->
+    <main id="page-about" class="page pt-40 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-5xl font-bold serif-font text-matcha-800 mb-8 italic">Tentang Saya</h2>
+                    <p class="text-matcha-600 leading-relaxed mb-6 text-lg">
+                        Saya Chelvia Sri Falupi, seorang mahasiswi Teknologi Informasi yang bersemangat dalam menggabungkan estetika desain dengan efisiensi logika pemrograman.
+                    </p>
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-4 text-matcha-700 font-semibold">
+                            <i class="fas fa-check-circle text-matcha-400"></i> Fokus pada UI/UX & Web Development
+                        </div>
+                        <div class="flex items-center gap-4 text-matcha-700 font-semibold">
+                            <i class="fas fa-check-circle text-matcha-400"></i> Tertarik pada Manajemen Basis Data
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6 text-center">
+                        <div class="p-6 bg-white rounded-3xl shadow-sm border border-matcha-100">
+                            <h4 class="text-3xl font-bold text-matcha-600 mb-1">3.84+</h4>
+                            <p class="text-xs text-matcha-400 uppercase font-bold tracking-widest">IPK Saat Ini</p>
+                        </div>
+                        <div class="p-6 bg-white rounded-3xl shadow-sm border border-matcha-100">
+                            <h4 class="text-3xl font-bold text-matcha-600 mb-1">10+</h4>
+                            <p class="text-xs text-matcha-400 uppercase font-bold tracking-widest">Proyek Selesai</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-matcha-800 p-10 rounded-[3rem] text-white">
+                    <h3 class="text-2xl font-bold serif-font mb-8">Kemampuan Teknis</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-bold">HTML/CSS/Tailwind</span><span>95%</span></div>
+                            <div class="h-1.5 w-full bg-matcha-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-matcha-300 w-[95%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-bold">JavaScript</span><span>80%</span></div>
+                            <div class="h-1.5 w-full bg-matcha-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-matcha-300 w-[80%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-bold">SQL Database</span><span>85%</span></div>
+                            <div class="h-1.5 w-full bg-matcha-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-matcha-300 w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="page-org" class="page pt-40 pb-20 px-6">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="text-5xl font-bold serif-font text-matcha-800 mb-16 italic text-center">Pengalaman Organisasi</h2>
+        <div class="space-y-10">
+            
+            <div class="group flex gap-8 items-start p-8 bg-white rounded-[2.5rem] border border-matcha-100 hover:shadow-xl transition-all">
+                <div class="w-20 h-20 bg-matcha-100 rounded-full flex items-center justify-center flex-shrink-0 text-matcha-500 text-3xl group-hover:bg-matcha-600 group-hover:text-white transition-all">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div>
+                    <span class="text-matcha-400 font-bold text-xs uppercase tracking-widest">2025-2026</span>
+                    <h3 class="text-2xl font-bold text-matcha-800 mb-2">Himpunan Mahasiswa Teknologi Informasi (HIMTI)</h3>
+                    <p class="font-bold text-matcha-500 mb-4 uppercase text-xs">Ketua Umum</p>
+                    <p class="text-matcha-600 leading-relaxed">Memimpin organisasi mahasiswa TI dengan visi inovasi dan kolaborasi, mengelola program kerja yang mendukung pengembangan anggota dalam bidang teknologi informasi.</p>
+                </div>
+            </div>
+
+            <div class="group flex gap-8 items-start p-8 bg-white rounded-[2.5rem] border border-matcha-100 hover:shadow-xl transition-all">
+                <div class="w-20 h-20 bg-matcha-100 rounded-full flex items-center justify-center flex-shrink-0 text-matcha-500 text-3xl group-hover:bg-matcha-600 group-hover:text-white transition-all">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div>
+                    <span class="text-matcha-400 font-bold text-xs uppercase tracking-widest">2025 - 2026</span>
+                    <h3 class="text-2xl font-bold text-matcha-800 mb-2">Ikatan Mahasiswa Muhammadiyah (IMM)</h3>
+                    <p class="font-bold text-matcha-500 mb-2 uppercase text-xs">KOMSAT dr.Abdul Barry Barasila</p>
+                    <p class="font-bold text-matcha-500 mb-4 uppercase text-xs">Ketua Divisi Kaderisasi</p>
+                    <p class="text-matcha-600 leading-relaxed">Bertanggung jawab dalam merancang dan mengelola program pengembangan anggota untuk meningkatkan kualitas kader di tingkat komisariat.</p>
+                </div>
+            </div>
+
+            <div class="group flex gap-8 items-start p-8 bg-white rounded-[2.5rem] border border-matcha-100 hover:shadow-xl transition-all">
+                <div class="w-20 h-20 bg-matcha-100 rounded-full flex items-center justify-center flex-shrink-0 text-matcha-500 text-3xl group-hover:bg-matcha-600 group-hover:text-white transition-all">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div>
+                    <span class="text-matcha-400 font-bold text-xs uppercase tracking-widest">2025 - 2026</span>
+                    <h3 class="text-2xl font-bold text-matcha-800 mb-2">Duta Pesona Nusantara Batch 1</h3>
+                    <p class="font-bold text-matcha-500 mb-4 uppercase text-xs">Ketua Divisi Pengembangan & Inovasi</p>
+                    <p class="text-matcha-600 leading-relaxed">Berperan aktif dalam menciptakan solusi digital kreatif untuk mempromosikan potensi pariwisata dan budaya nusantara secara inovatif.</p>
+                </div>
+            </div>
+
+            <div class="group flex gap-8 items-start p-8 bg-white rounded-[2.5rem] border border-matcha-100 hover:shadow-xl transition-all">
+                <div class="w-20 h-20 bg-matcha-100 rounded-full flex items-center justify-center flex-shrink-0 text-matcha-500 text-3xl group-hover:bg-matcha-600 group-hover:text-white transition-all">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div>
+                    <span class="text-matcha-400 font-bold text-xs uppercase tracking-widest">2025 - 2026</span>
+                    <h3 class="text-2xl font-bold text-matcha-800 mb-2">Instruktur Kota Pontianak</h3>
+                    <p class="font-bold text-matcha-500 mb-4 uppercase text-xs">Bendahara Umum</p>
+                    <p class="text-matcha-600 leading-relaxed">Mengelola manajemen keuangan organisasi serta mengoordinasikan program peningkatan kapasitas instruktur untuk menciptakan kader yang berkualitas.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+   <main id="page-achieve" class="page pt-40 pb-20 px-6 text-center">
+    <div class="max-w-3xl mx-auto bg-white p-12 rounded-[3rem] border border-matcha-100 shadow-sm hover:shadow-xl transition-all">
+        
+        <div class="w-24 h-24 bg-matcha-100 rounded-full flex items-center justify-center mx-auto mb-8 text-matcha-600 text-4xl">
+            <i class="fas fa-award"></i>
+        </div>
+
+        <h2 class="text-4xl font-bold serif-font text-matcha-800 mb-4 italic">Achievement Gallery</h2>
+        <p class="text-matcha-600 leading-relaxed mb-10 max-w-lg mx-auto">
+            Kumpulan penghargaan dan sertifikat prestasi dari berbagai bidang, mulai dari Duta Pesona Nusantara hingga Beasiswa Unggulan.
+        </p>
+
+        <a href="ISI_LINK_GOOGLE_DRIVE_FOLDER_DISINI" target="_blank" 
+           class="inline-flex items-center gap-3 px-10 py-4 bg-matcha-600 text-white font-bold rounded-full hover:bg-matcha-700 hover:scale-105 transition-all shadow-lg">
+            <i class="fab fa-google-drive text-xl"></i>
+            Buka Semua Sertifikat
+        </a>
+
+        <div class="mt-8 pt-8 border-t border-matcha-50 flex justify-center gap-6 text-matcha-400 text-sm italic font-medium">
+            <span>• Nasional</span>
+            <span>• Akademik</span>
+            <span>• Inovasi</span>
+        </div>
+    </div>
+</main>
+    <!-- 5. HALAMAN KONTAK -->
+    <main id="page-contact" class="page pt-40 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-matcha-800 rounded-[4rem] p-12 lg:p-20 text-white relative overflow-hidden text-center">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-matcha-700 rounded-full blur-[100px] opacity-30"></div>
+                
+                <h2 class="text-5xl lg:text-7xl font-bold serif-font mb-10 italic">Let's Connect.</h2>
+                
+                <!-- NARASI CERITA/PURPOSE -->
+                <div class="max-w-2xl mx-auto space-y-6 mb-16">
+                    <p class="text-matcha-100 text-lg leading-relaxed">
+                        Perjalanan saya di dunia <span class="text-matcha-300 font-bold italic">Teknologi Informasi</span> bukan sekadar tentang baris kode, melainkan tentang bagaimana solusi digital bisa mempermudah hidup banyak orang. Lewat pengalaman organisasi dan akademik, saya belajar bahwa kolaborasi adalah kunci dari setiap inovasi.
+                    </p>
+                    <p class="text-matcha-200 text-md italic">
+                        Apakah Anda sedang mencari rekan untuk proyek magang, ingin berdiskusi seputar riset teknologi, atau sekadar ingin bertukar pikiran ditemani segelas teh hangat? Saya sangat terbuka untuk itu.
+                    </p>
+                    <div class="pt-4 flex justify-center items-center gap-2">
+                        <span class="w-8 h-[1px] bg-matcha-500"></span>
+                        <span class="text-matcha-400 text-xs font-bold uppercase tracking-widest">Bersama Membangun Masa Depan Digital</span>
+                        <span class="w-8 h-[1px] bg-matcha-500"></span>
+                    </div>
+                </div>
+                
+                <div class="space-y-8 flex flex-col items-center">
+                    <a href="mailto:chelviasrifalupi19@email.com" class="text-2xl lg:text-4xl font-bold border-b-2 border-matcha-400 pb-2 hover:text-matcha-300 transition-all">
+                        chelviasrifalupi19@email.com
+                    </a>
+                    <div class="flex gap-10 text-3xl">
+                        <a href="#" class="hover:scale-125 hover:text-matcha-300 transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="hover:scale-125 hover:text-matcha-300 transition"><i class="fab fa-github"></i></a>
+                        <a href="#" class="hover:scale-125 hover:text-matcha-300 transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-matcha-100 mt-20 text-center">
+        <p class="text-matcha-400 text-sm">&copy; 2024 Portofolio Digital | Chelvia Sri Falupi</p>
+        <div class="flex justify-center gap-4 mt-4 text-matcha-300 text-xs uppercase tracking-widest font-bold">
+            <span>Modern</span> • <span>Clean</span> • 
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Reset navigasi
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Tampilkan halaman terpilih
+            document.getElementById('page-' + pageId).classList.add('active');
+            // Aktifkan link navigasi
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // Kembali ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
